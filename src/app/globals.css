@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* Design tokens. Each one becomes a Tailwind class, e.g. bg-cream, text-gold-dark. */
+@theme {
+  --color-cream: #fcf8f0;
+  --color-sand: #f6efe1;
+  --color-ink: #2a2018;
+  --color-body: #3b3026;
+  --color-muted: #6a5d4f;
+  --color-gold: #a87a28;
+  --color-gold-dark: #87601e;
+  --color-gold-light: #e9d4a6;
+  --color-gold-pale: #f6ecd6;
+  --color-line: #eadfc9;
+  --color-espresso: #231a12;
+  --color-badge: #f3cd5a;
+  --color-error: #9a2b22;
+
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+
+  --shadow-card: 0 6px 24px rgb(120 86 30 / 0.1);
+  --shadow-card-hover: 0 14px 34px rgb(120 86 30 / 0.18);
+  --shadow-gold: 0 4px 12px rgb(150 105 30 / 0.25);
+
+  /* The full menu needs about 1120px, so the burger menu is used below that. */
+  --breakpoint-nav: 70rem;
+}
+
+@layer base {
+  body {
+    @apply bg-cream font-sans text-[15px] leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+}
+
+/* Centred page column used by every section. */
+@utility wrap {
+  @apply mx-auto w-full max-w-[1200px] px-[clamp(18px,4vw,40px)];
+}
+
+/* Shared look for text inputs, selects and textareas. */
+@utility form-control {
+  @apply w-full rounded-lg border border-line bg-white px-3.5 py-3 text-sm text-ink transition-colors placeholder:text-muted/80 focus:border-gold focus:outline-none aria-invalid:border-error;
+}
+
+/* Photo that melts into the cream page background at the left and bottom edges. */
+@utility photo-fade {
+  mask-image: linear-gradient(to top, transparent, black 22%);
+
+  @media (width >= 48rem) {
+    mask-image: linear-gradient(to right, transparent, black 32%),
+      linear-gradient(to top, transparent, black 16%);
+    mask-composite: intersect;
+  }
+}
+
+/* Soft ring that pulses around the WhatsApp button. */
+@keyframes pulse-ring {
+  from {
+    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.45);
+  }
+  to {
+    box-shadow: 0 0 0 16px rgb(37 211 102 / 0);
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring {
+    animation: none;
+  }
+}
