@@ -1,5 +1,7 @@
 # Tourkatha UI Clone
 
+**Live site:** https://assignment.statin.io
+
 A responsive recreation of the [tourkatha.com](https://tourkatha.com/) travel website, built as a frontend assessment. The layout, colours, type and interactions follow the reference. The code, logo, written content and photo selection are new.
 
 > This is a practice project and is not affiliated with Tourkatha. Contact details are placeholders and the forms do not send data anywhere.
